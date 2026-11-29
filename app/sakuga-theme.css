@@ -839,3 +839,95 @@ html[data-theme-style="sakuga"] body {
   color: var(--tk-on-violet) !important;
   box-shadow: 3px 4px 0 var(--tk-shadow) !important;
 }
+
+/* ================================================================
+   Card play button and the playing card: the library's primary button, no glow
+   ================================================================ */
+[data-theme-style="sakuga"] .media-card .play-btn {
+  background: #8f8df7;
+  color: var(--tk-on-violet);
+  border: 2.5px solid var(--tk-ink);
+  box-shadow: 3px 4px 0 var(--tk-shadow);
+}
+
+[data-theme-style="sakuga"] .media-card .play-btn svg {
+  color: var(--tk-on-violet);
+  fill: var(--tk-on-violet);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme-style="sakuga"] .media-card .play-btn:hover {
+    box-shadow: 5px 6px 0 var(--tk-shadow);
+    translate: -1px -1px;
+  }
+}
+
+[data-theme-style="sakuga"] .media-card.is-playing,
+[data-theme-style="sakuga"] .media-card.is-selected {
+  border-color: #f0479a !important;
+  box-shadow: 5px 6px 0 var(--tk-shadow) !important;
+}
+
+/* the library's slider as the player volume: narrower, and its value bubble floats over the bar */
+[data-theme-style="sakuga"] sakuga-slider.sakuga-volume {
+  --sk-slider-width: 112px;
+  margin: 0 0 0 4px;
+}
+
+/* ================================================================
+   Track lists: rows are strips of paper; the playing one is a raised panel
+   ================================================================ */
+[data-theme-style="sakuga"] .song-row {
+  border-width: 2px;
+  border-color: transparent;
+}
+
+/* the hover highlight slides between rows: make it an outlined paper strip */
+[data-theme-style="sakuga"] .track-glide-indicator {
+  background: var(--tk-card) !important;
+  border: 2px solid var(--tk-ink) !important;
+  box-shadow: 3px 4px 0 var(--tk-shadow) !important;
+  border-radius: 12px !important;
+}
+
+[data-theme-style="sakuga"] .song-row.is-playing {
+  background: var(--tk-card) !important;
+  border-color: var(--tk-ink) !important;
+  box-shadow: 4px 5px 0 var(--tk-shadow) !important;
+}
+
+[data-theme-style="sakuga"] .song-row.is-active {
+  background: color-mix(in srgb, #8f8df7 34%, var(--tk-card)) !important;
+  border-color: var(--tk-ink) !important;
+  box-shadow: 4px 5px 0 var(--tk-shadow) !important;
+}
+
+/* the playing row's left accent: a solid pink bar, no glow */
+[data-theme-style="sakuga"] .song-row > .absolute.left-0.w-1 {
+  background: #f0479a !important;
+  box-shadow: none !important;
+  width: 5px;
+}
+
+[data-theme-style="sakuga"] .song-row .row-thumb {
+  border: 2px solid var(--tk-ink) !important;
+}
+
+/* source badges (SOUNDCLOUD): solid fill and an ink edge instead of a faint tint */
+[data-theme-style="sakuga"] [class*="bg-[#ff5500]"] {
+  background: #ff5500 !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--tk-ink) !important;
+}
+
+/* the column header above a track list */
+[data-theme-style="sakuga"] div:has(> div > .song-row) > .border-b {
+  border-bottom: 2.5px solid var(--tk-ink) !important;
+  color: var(--tk-ink);
+}
+
+[data-theme-style="sakuga"] div:has(> div > .song-row) > .border-b span,
+[data-theme-style="sakuga"] div:has(> div > .song-row) > .border-b svg {
+  color: var(--tk-t2) !important;
+  font-weight: 700;
+}

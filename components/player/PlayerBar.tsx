@@ -1,5 +1,6 @@
 'use client'
 
+import { SakugaVolumeSlider } from '@/components/theme/SakugaVolumeSlider'
 import React, { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
@@ -1033,37 +1034,39 @@ export function PlayerBar({ isScrolled }: { isScrolled?: boolean } = {}) {
             >
               {volume === 0 ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
             </button>
-            <div className={`volume-track-wrapper w-14 lg:w-16 xl:w-20 ml-0.5 ${isDraggingVolume ? 'dragging' : ''}`}>
-              <div className="volume-track">
-                <div
-                  className="volume-fill"
-                  style={{
-                    width: '100%',
-                    transformOrigin: 'left center',
-                    transform: `scaleX(${volume})`,
-                  }}
-                />
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{ transform: `translate3d(${(volume - 1) * 100}%, 0, 0)` }}
-                >
-                  <div className="volume-thumb" style={{ left: '100%' }} />
+            <SakugaVolumeSlider volume={volume} onChange={setVolume} label="Âm lượng">
+              <div className={`volume-track-wrapper w-14 lg:w-16 xl:w-20 ml-0.5 ${isDraggingVolume ? 'dragging' : ''}`}>
+                <div className="volume-track">
+                  <div
+                    className="volume-fill"
+                    style={{
+                      width: '100%',
+                      transformOrigin: 'left center',
+                      transform: `scaleX(${volume})`,
+                    }}
+                  />
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{ transform: `translate3d(${(volume - 1) * 100}%, 0, 0)` }}
+                  >
+                    <div className="volume-thumb" style={{ left: '100%' }} />
+                  </div>
                 </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={volume}
+                  onPointerDown={() => setIsDraggingVolume(true)}
+                  onPointerUp={() => setIsDraggingVolume(false)}
+                  onPointerCancel={() => setIsDraggingVolume(false)}
+                  onBlur={() => setIsDraggingVolume(false)}
+                  onChange={(e) => setVolume(Number(e.target.value))}
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                />
               </div>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.01}
-                value={volume}
-                onPointerDown={() => setIsDraggingVolume(true)}
-                onPointerUp={() => setIsDraggingVolume(false)}
-                onPointerCancel={() => setIsDraggingVolume(false)}
-                onBlur={() => setIsDraggingVolume(false)}
-                onChange={(e) => setVolume(Number(e.target.value))}
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-              />
-            </div>
+            </SakugaVolumeSlider>
           </div>
         </div>
       </footer>
