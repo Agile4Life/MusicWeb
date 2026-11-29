@@ -5,69 +5,157 @@
    The app is written dark-first (text-white, bg-white/10, slate-*), so this scope
    remaps Tailwind's white/slate tokens: "white" becomes ink, slate becomes ink greys.
    ================================================================ */
+/* ---- tones: the paper the panels sit on. Picked in Settings, stored as data-sakuga-tone ---- */
 [data-theme-style="sakuga"] {
-  --sk-void: #f7f1e3;
-  --sk-surface: #fffbf2;
-  --sk-surface-2: #f3ebda;
-  --sk-surface-3: #eadfca;
-  --sk-paper: #fffbf2;
+  /* default: dusk lavender */
+  --tk-page: #cbc6dc;
+  --tk-card: #dcd8ea;
+  --tk-s2: #d3cee3;
+  --tk-s3: #c2bcd6;
+  --tk-shadow: #9a93e6;
+  --tk-current: #f3dbe8;
+  --tk-header: rgba(203, 198, 220, 0.94);
+  --tk-track: #c9cbe0;
+  --tk-ink: #1d1a4a;
+  --tk-ink-rgb: 29, 26, 74;
+  --tk-on-violet: #1d1a4a;
+  --tk-t1: #24205a;
+  --tk-t2: #322d6c;
+  --tk-t3: #433e7e;
+  --tk-t4: #565190;
+  --tk-t5: #6a65a3;
+  --tk-pink-text: #9c0f4f;
+  --tk-pink-text-rgb: 156, 15, 79;
+  --tk-dots: rgba(143, 141, 247, 0.22);
+  --tk-scheme: light;
+}
+
+[data-theme-style="sakuga"][data-sakuga-tone="sand"] {
+  --tk-page: #e3d9c3;
+  --tk-card: #ede5d3;
+  --tk-s2: #e6dcc7;
+  --tk-s3: #dcd0b8;
+  --tk-shadow: #b8b3ff;
+  --tk-current: #f6dfe9;
+  --tk-header: rgba(227, 217, 195, 0.94);
+  --tk-track: #cfc4ab;
+  --tk-pink-text: #a3134f;
+  --tk-pink-text-rgb: 163, 19, 79;
+}
+
+[data-theme-style="sakuga"][data-sakuga-tone="milktea"] {
+  --tk-page: #d6c8b4;
+  --tk-card: #e4d9c8;
+  --tk-s2: #dccfbc;
+  --tk-s3: #cdbda6;
+  --tk-shadow: #a9a0e8;
+  --tk-current: #f0d6e2;
+  --tk-header: rgba(214, 200, 180, 0.94);
+  --tk-track: #c2b29b;
+  --tk-ink: #2a1f3d;
+  --tk-ink-rgb: 42, 31, 61;
+  --tk-on-violet: #2a1f3d;
+  --tk-t1: #30244a;
+  --tk-t2: #3c2f57;
+  --tk-t3: #4a3f62;
+  --tk-t4: #5a4e72;
+  --tk-t5: #6a5e80;
+  --tk-pink-text: #94104c;
+  --tk-pink-text-rgb: 148, 16, 76;
+}
+
+/* night: soft dark ink-violet; the ink flips to pale lavender */
+[data-theme-style="sakuga"][data-sakuga-tone="night"] {
+  --tk-page: #2a2640;
+  --tk-card: #353050;
+  --tk-s2: #3d3760;
+  --tk-s3: #48416e;
+  --tk-shadow: #5a4fd8;
+  --tk-current: #4b2f58;
+  --tk-header: rgba(42, 38, 64, 0.94);
+  --tk-track: #4a446e;
+  --tk-ink: #edeafb;
+  --tk-ink-rgb: 237, 234, 251;
+  --tk-on-violet: #1d1a4a;
+  --tk-t1: #e6e3f8;
+  --tk-t2: #d4d0f0;
+  --tk-t3: #c2bde6;
+  --tk-t4: #b0aadb;
+  --tk-t5: #9d97cc;
+  --tk-pink-text: #ff8cc2;
+  --tk-pink-text-rgb: 255, 140, 194;
+  --tk-dots: rgba(184, 179, 255, 0.1);
+  --tk-scheme: dark;
+}
+
+/* night: the signature logo goes back to white */
+[data-theme-style="sakuga"][data-sakuga-tone="night"] .signature-img-invert {
+  filter: brightness(0) invert(0.93) !important;
+}
+
+[data-theme-style="sakuga"] {
+  --sk-void: var(--tk-page);
+  --sk-surface: var(--tk-card);
+  --sk-surface-2: var(--tk-s2);
+  --sk-surface-3: var(--tk-s3);
+  --sk-paper: var(--tk-card);
   /* paper tones: ivory manga paper (page) and a lighter sheet for cards */
-  --sk-page: #f7f1e3;
-  --sk-card-bg: #fffbf2;
-  --sk-card: #fffbf2;
-  --sk-inkc: #1d1a4a;
-  --sk-muted: #4a4585;
+  --sk-page: var(--tk-page);
+  --sk-card-bg: var(--tk-card);
+  --sk-card: var(--tk-card);
+  --sk-inkc: var(--tk-ink);
+  --sk-muted: var(--tk-t3);
   --sk-line: #5a4fd8;
-  --sk-lav: #b8b3ff;
+  --sk-lav: var(--tk-shadow);
   --sk-violet: #8f8df7;
   --sk-pink: #ff5fa8;
-  --sk-outline: 2.5px solid #1d1a4a;
-  --sk-outline-soft: 2px solid rgba(29, 26, 74, 0.85);
-  --sk-hard: 6px 7px 0 #b8b3ff;
-  --sk-hard-sm: 4px 5px 0 #b8b3ff;
+  --sk-outline: 2.5px solid var(--tk-ink);
+  --sk-outline-soft: 2px solid rgba(var(--tk-ink-rgb), 0.85);
+  --sk-hard: 6px 7px 0 var(--tk-shadow);
+  --sk-hard-sm: 4px 5px 0 var(--tk-shadow);
 
   /* Tailwind tokens: dark-first utilities read correctly on paper */
-  --color-white: #1d1a4a;
-  --color-slate-100: #1d1a4a;
-  --color-slate-200: #24205a;
-  --color-slate-300: #322d6c;
-  --color-slate-400: #433e7e;
-  --color-slate-500: #565190;
-  --color-slate-600: #6a65a3;
-  --color-slate-700: #d9d6f5 !important;
-  --color-slate-800: #eadfca !important;
-  --color-slate-900: #f3ebda !important;
-  --color-slate-950: #fffbf2;
-  --color-gray-400: #433e7e;
+  --color-white: var(--tk-ink);
+  --color-slate-100: var(--tk-ink);
+  --color-slate-200: var(--tk-t1);
+  --color-slate-300: var(--tk-t2);
+  --color-slate-400: var(--tk-t3);
+  --color-slate-500: var(--tk-t4);
+  --color-slate-600: var(--tk-t5);
+  --color-slate-700: var(--tk-s3) !important;
+  --color-slate-800: var(--tk-s3) !important;
+  --color-slate-900: var(--tk-s2) !important;
+  --color-slate-950: var(--tk-card);
+  --color-gray-400: var(--tk-t3);
   /* the old default accent was cyan; in this theme it is the pink accent */
-  --color-cyan-300: #c81e6a;
+  --color-cyan-300: var(--tk-pink-text);
   --color-cyan-400: #e0307f;
   --color-cyan-500: #f0479a;
 
-  --bg-space: #f7f1e3 !important;
-  --bg-space-end: #f7f1e3 !important;
-  --bg-page: #f7f1e3 !important;
-  --bg-surface-1: #fffbf2 !important;
-  --bg-surface-2: #f3ebda !important;
-  --bg-surface-3: #eadfca !important;
-  --elevation-0-bg: #f7f1e3 !important;
-  --elevation-1-bg: #fffbf2 !important;
-  --elevation-2-bg: #f3ebda !important;
-  --elevation-3-bg: #eadfca !important;
+  --bg-space: var(--tk-page) !important;
+  --bg-space-end: var(--tk-page) !important;
+  --bg-page: var(--tk-page) !important;
+  --bg-surface-1: var(--tk-card) !important;
+  --bg-surface-2: var(--tk-s2) !important;
+  --bg-surface-3: var(--tk-s3) !important;
+  --elevation-0-bg: var(--tk-page) !important;
+  --elevation-1-bg: var(--tk-card) !important;
+  --elevation-2-bg: var(--tk-s2) !important;
+  --elevation-3-bg: var(--tk-s3) !important;
 
-  --text-primary: #1d1a4a !important;
-  --text-secondary: #322d6c !important;
-  --text-muted: #4a4585 !important;
-  --border-subtle: rgba(29, 26, 74, 0.14) !important;
-  --glass-border: #1d1a4a !important;
+  --text-primary: var(--tk-ink) !important;
+  --text-secondary: var(--tk-t2) !important;
+  --text-muted: var(--tk-t3) !important;
+  --border-subtle: rgba(var(--tk-ink-rgb), 0.14) !important;
+  --glass-border: var(--tk-ink) !important;
 
   --primary-spotify: #f0479a !important;
   --spotify-green: #f0479a !important;
   --primary-spotify-rgb: 240, 71, 154 !important;
   /* glow is mostly used as link/label text: deep pink keeps 5:1 on paper */
-  --spotify-glow: #c81e6a !important;
-  --spotify-glow-rgb: 200, 30, 106 !important;
-  --primary-glow: #c81e6a !important;
+  --spotify-glow: var(--tk-pink-text) !important;
+  --spotify-glow-rgb: var(--tk-pink-text-rgb) !important;
+  --primary-glow: var(--tk-pink-text) !important;
   --theme-secondary: #8f8df7 !important;
   --accent: #8f8df7 !important;
   --accent-secondary: #ff5fa8 !important;
@@ -81,14 +169,14 @@
   --base-h: 245 !important;
   --base-s: 48% !important;
   --glass-blur: 0px !important;
-  --glass-surface: #fffbf2 !important;
-  --glass-surface-strong: #f3ebda !important;
+  --glass-surface: var(--tk-card) !important;
+  --glass-surface-strong: var(--tk-s2) !important;
 
   --sidebar-accent: #ff5fa8 !important;
   --sidebar-accent-soft: rgba(255, 95, 168, 0.12) !important;
   --sidebar-accent-border: rgba(255, 95, 168, 0.5) !important;
-  --sidebar-text: #1d1a4a !important;
-  --sidebar-text-muted: #433e7e !important;
+  --sidebar-text: var(--tk-ink) !important;
+  --sidebar-text-muted: var(--tk-t3) !important;
 
   --radius-card: 15px !important;
   --radius-md: 15px !important;
@@ -102,14 +190,14 @@
   --elev-3: var(--sk-hard) !important;
   --elev-4: var(--sk-hard) !important;
   --glow-accent: none !important;
-  color-scheme: light;
+  color-scheme: var(--tk-scheme);
 }
 
 /* solid white surfaces (white pill buttons) stay paper, outlined like the library's buttons */
 [data-theme-style="sakuga"] .bg-white,
 [data-theme-style="sakuga"] .hover\:bg-white:hover {
   background-color: var(--sk-card-bg);
-  box-shadow: inset 0 0 0 2px #1d1a4a;
+  box-shadow: inset 0 0 0 2px var(--tk-ink);
 }
 
 /* opt-in: an element laid over a dark image can put data-sk-dark on itself to get real white back */
@@ -133,11 +221,11 @@
 /* white paper with screentone dots, a pink sun top-right, focus lines bottom-left */
 html[data-theme-style="sakuga"] body {
   background:
-    radial-gradient(circle at 1px 1px, rgba(143, 141, 247, 0.22) 1.1px, transparent 1.5px) 0 0 / 14px 14px,
+    radial-gradient(circle at 1px 1px, var(--tk-dots) 1.1px, transparent 1.5px) 0 0 / 14px 14px,
     radial-gradient(640px 380px at 90% -10%, rgba(255, 95, 168, 0.12), transparent 62%),
     repeating-conic-gradient(from 200deg at -10% 115%, rgba(143, 141, 247, 0.07) 0deg 1.2deg, transparent 1.2deg 7deg),
     var(--sk-page) !important;
-  color: #1d1a4a;
+  color: var(--tk-ink);
 }
 
 [data-theme-style="sakuga"] ::selection {
@@ -159,7 +247,7 @@ html[data-theme-style="sakuga"] body {
 }
 
 [data-theme-style="sakuga"] h1 {
-  text-shadow: 2px 2px 0 #b8b3ff;
+  text-shadow: 2px 2px 0 var(--tk-shadow);
 }
 
 [data-theme-style="sakuga"] .ambient-glow-orb,
@@ -195,8 +283,8 @@ html[data-theme-style="sakuga"] body {
 }
 
 [data-theme-style="sakuga"] .app-header {
-  background: rgba(247, 241, 227, 0.94) !important;
-  border-bottom: 2.5px solid #1d1a4a !important;
+  background: var(--tk-header) !important;
+  border-bottom: 2.5px solid var(--tk-ink) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   box-shadow: none !important;
@@ -249,18 +337,26 @@ html[data-theme-style="sakuga"] body {
 /* the picked item is the library's raised tab: violet card, ink outline, hard shadow */
 [data-theme-style="sakuga"] .sidebar-item--active,
 [data-theme-style="sakuga"] .sidebar-item.active {
-  color: #1d1a4a !important;
+  color: var(--tk-on-violet) !important;
   font-weight: 700 !important;
   background: #8f8df7 !important;
-  border-color: #1d1a4a !important;
+  border-color: var(--tk-ink) !important;
   box-shadow: var(--sk-hard-sm) !important;
+}
+
+/* the sidebar paints its active state on an inline-styled pill behind the label */
+[data-theme-style="sakuga"] .sidebar-item > .pointer-events-none.absolute.inset-0.z-0 {
+  background: #8f8df7 !important;
+  border: 2px solid var(--tk-ink) !important;
+  box-shadow: var(--sk-hard-sm) !important;
+  border-radius: 12px !important;
 }
 
 [data-theme-style="sakuga"] .sidebar-item--active .icon,
 [data-theme-style="sakuga"] .sidebar-item.active .icon,
 [data-theme-style="sakuga"] .sidebar-item--active > svg,
 [data-theme-style="sakuga"] .sidebar-item.active > svg {
-  color: #1d1a4a !important;
+  color: var(--tk-on-violet) !important;
 }
 
 [data-theme-style="sakuga"] .sidebar-glide,
@@ -268,7 +364,7 @@ html[data-theme-style="sakuga"] body {
 [data-theme-style="sakuga"] .action-glide-indicator,
 [data-theme-style="sakuga"] .track-glide-indicator {
   background: rgba(143, 141, 247, 0.14) !important;
-  border: 2px solid rgba(29, 26, 74, 0.35) !important;
+  border: 2px solid rgba(var(--tk-ink-rgb), 0.35) !important;
   box-shadow: none !important;
 }
 
@@ -290,7 +386,7 @@ html[data-theme-style="sakuga"] body {
 @media (hover: hover) and (pointer: fine) {
   [data-theme-style="sakuga"] .media-card:hover,
   [data-theme-style="sakuga"] .album-3d-card:hover {
-    border-color: #1d1a4a !important;
+    border-color: var(--tk-ink) !important;
     box-shadow: 8px 9px 0 #ff5fa8 !important;
     translate: -2px -2px;
   }
@@ -298,7 +394,7 @@ html[data-theme-style="sakuga"] body {
 
 [data-theme-style="sakuga"] .media-card .cover-img,
 [data-theme-style="sakuga"] .player-cover {
-  outline: 2px solid #1d1a4a;
+  outline: 2px solid var(--tk-ink);
   outline-offset: -1px;
 }
 
@@ -310,7 +406,7 @@ html[data-theme-style="sakuga"] body {
 }
 
 [data-theme-style="sakuga"] .queue-track-current {
-  background: #ebe9ff !important;
+  background: var(--tk-current) !important;
   box-shadow: inset 3px 0 0 var(--sk-pink) !important;
 }
 
@@ -318,11 +414,11 @@ html[data-theme-style="sakuga"] body {
 [data-theme-style="sakuga"] .search-input,
 [data-theme-style="sakuga"] .glass-3d-input {
   background: var(--sk-card-bg) !important;
-  border: 2.5px solid #1d1a4a !important;
+  border: 2.5px solid var(--tk-ink) !important;
   box-shadow: var(--sk-hard-sm) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  color: #1d1a4a !important;
+  color: var(--tk-ink) !important;
   transform: none !important;
 }
 
@@ -344,28 +440,28 @@ html[data-theme-style="sakuga"] body {
 
 [data-theme-style="sakuga"] .player-play-btn {
   background: #8f8df7 !important;
-  color: #1d1a4a !important;
-  border: 3px solid #1d1a4a !important;
-  box-shadow: 4px 5px 0 #b8b3ff !important;
+  color: var(--tk-on-violet) !important;
+  border: 3px solid var(--tk-ink) !important;
+  box-shadow: 4px 5px 0 var(--tk-shadow) !important;
 }
 
 [data-theme-style="sakuga"] .player-play-btn svg {
-  color: #1d1a4a !important;
-  fill: #1d1a4a !important;
+  color: var(--tk-on-violet) !important;
+  fill: var(--tk-on-violet) !important;
 }
 
 [data-theme-style="sakuga"] .btn-3d-tactile,
 [data-theme-style="sakuga"] .btn-outline-accent {
   background: var(--sk-card-bg) !important;
-  border: 2.5px solid #1d1a4a !important;
+  border: 2.5px solid var(--tk-ink) !important;
   box-shadow: var(--sk-hard-sm) !important;
-  color: #1d1a4a !important;
+  color: var(--tk-ink) !important;
 }
 
 [data-theme-style="sakuga"] .volume-track,
 [data-theme-style="sakuga"] .scrubber-wrapper .scrubber-track {
-  background: #c9cbe0 !important;
-  outline: 1.5px solid #1d1a4a;
+  background: var(--tk-track) !important;
+  outline: 1.5px solid var(--tk-ink);
 }
 
 [data-theme-style="sakuga"] .volume-fill {
@@ -374,23 +470,23 @@ html[data-theme-style="sakuga"] body {
 
 [data-theme-style="sakuga"] .volume-thumb {
   background: var(--sk-card-bg) !important;
-  border: 2.5px solid #1d1a4a !important;
+  border: 2.5px solid var(--tk-ink) !important;
 }
 
 /* ---- legibility: opacity variants of "white" (now ink) would fade to grey on paper ---- */
 [data-theme-style="sakuga"] [class*="text-white/"]:not([data-sk-dark] *) {
-  color: #433e7e;
+  color: var(--tk-t3);
 }
 
 /* ---- dark-first hairlines become ink lines; big rounded panels get the hard shadow ---- */
 [data-theme-style="sakuga"] [class*="border-white/"]:not([data-sk-dark] *) {
-  border-color: rgba(29, 26, 74, 0.55);
+  border-color: rgba(var(--tk-ink-rgb), 0.55);
 }
 
 [data-theme-style="sakuga"] [class*="rounded-2xl"][class*="border-white/"]:not(.sidebar-item):not(button):not(.lyric-line-item),
 [data-theme-style="sakuga"] [class*="rounded-3xl"][class*="border-white/"]:not(button) {
-  border-color: #1d1a4a;
-  box-shadow: 4px 5px 0 #b8b3ff;
+  border-color: var(--tk-ink);
+  box-shadow: 4px 5px 0 var(--tk-shadow);
 }
 
 /* ================================================================
@@ -399,10 +495,10 @@ html[data-theme-style="sakuga"] body {
 [data-theme-style="sakuga"] .now-playing-overlay,
 [data-theme-style="sakuga"] .mobile-fullview-overlay {
   background:
-    radial-gradient(circle at 1px 1px, rgba(143, 141, 247, 0.22) 1.1px, transparent 1.5px) 0 0 / 14px 14px,
+    radial-gradient(circle at 1px 1px, var(--tk-dots) 1.1px, transparent 1.5px) 0 0 / 14px 14px,
     radial-gradient(600px 420px at 85% 0%, rgba(255, 95, 168, 0.12), transparent 62%),
     var(--sk-page) !important;
-  color: #1d1a4a !important;
+  color: var(--tk-ink) !important;
 }
 
 /* drop the dark stage gradient and the blurred-cover backdrop */
@@ -419,7 +515,7 @@ html[data-theme-style="sakuga"] body {
 
 [data-theme-style="sakuga"] .now-playing-overlay > .border-b {
   background: var(--sk-card-bg) !important;
-  border-bottom: 2.5px solid #1d1a4a !important;
+  border-bottom: 2.5px solid var(--tk-ink) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -428,19 +524,19 @@ html[data-theme-style="sakuga"] body {
 [data-theme-style="sakuga"] .fullview-header-badge,
 [data-theme-style="sakuga"] .fullview-track-meta {
   background: var(--sk-card-bg) !important;
-  border: 2px solid #1d1a4a !important;
-  color: #1d1a4a !important;
-  box-shadow: 3px 4px 0 #b8b3ff !important;
+  border: 2px solid var(--tk-ink) !important;
+  color: var(--tk-ink) !important;
+  box-shadow: 3px 4px 0 var(--tk-shadow) !important;
 }
 
 [data-theme-style="sakuga"] .album-3d-card.now-playing-cover {
-  border: 3px solid #1d1a4a !important;
-  box-shadow: 7px 8px 0 #b8b3ff !important;
+  border: 3px solid var(--tk-ink) !important;
+  box-shadow: 7px 8px 0 var(--tk-shadow) !important;
   background: var(--sk-card-bg) !important;
 }
 
 [data-theme-style="sakuga"] .fullview-progress-ring circle:first-child {
-  stroke: #c9cbe0 !important;
+  stroke: var(--tk-track) !important;
 }
 
 [data-theme-style="sakuga"] .fullview-progress-ring circle:last-child {
@@ -448,43 +544,43 @@ html[data-theme-style="sakuga"] body {
 }
 
 [data-theme-style="sakuga"] .fullview-track-title {
-  color: #1d1a4a !important;
-  -webkit-text-fill-color: #1d1a4a !important;
+  color: var(--tk-ink) !important;
+  -webkit-text-fill-color: var(--tk-ink) !important;
   background: none !important;
   font-weight: 800 !important;
-  text-shadow: 2px 3px 0 #b8b3ff !important;
+  text-shadow: 2px 3px 0 var(--tk-shadow) !important;
 }
 
 [data-theme-style="sakuga"] .fullview-track-artist {
-  color: #322d6c !important;
+  color: var(--tk-t2) !important;
 }
 
 [data-theme-style="sakuga"] .up-next-list {
   background: var(--sk-card-bg) !important;
-  border: 2.5px solid #1d1a4a !important;
-  box-shadow: 6px 7px 0 #b8b3ff !important;
+  border: 2.5px solid var(--tk-ink) !important;
+  box-shadow: 6px 7px 0 var(--tk-shadow) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
 [data-theme-style="sakuga"] .up-next-list > .sticky {
   background: var(--sk-card-bg) !important;
-  border-bottom: 2px solid rgba(29, 26, 74, 0.4) !important;
+  border-bottom: 2px solid rgba(var(--tk-ink-rgb), 0.4) !important;
 }
 
 [data-theme-style="sakuga"] .up-next-list h3 {
-  color: #1d1a4a !important;
+  color: var(--tk-ink) !important;
   font-weight: 800 !important;
 }
 
 [data-theme-style="sakuga"] .up-next-list .cv-auto {
-  color: #322d6c !important;
+  color: var(--tk-t2) !important;
   background: transparent !important;
   box-shadow: none !important;
 }
 
 [data-theme-style="sakuga"] .up-next-list .cv-auto.queue-track-current {
-  background: #ebe9ff !important;
+  background: var(--tk-current) !important;
   box-shadow: inset 3px 0 0 #f0479a !important;
 }
 
@@ -495,16 +591,16 @@ html[data-theme-style="sakuga"] body {
 /* lyrics: the sung line is a speech bubble; the rest are readable ink-grey */
 [data-theme-style="sakuga"] .active-lyric-pill {
   background: var(--sk-card-bg) !important;
-  border: 2.5px solid #1d1a4a !important;
+  border: 2.5px solid var(--tk-ink) !important;
   border-radius: 18px !important;
-  box-shadow: 5px 6px 0 #b8b3ff !important;
+  box-shadow: 5px 6px 0 var(--tk-shadow) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
 [data-theme-style="sakuga"] .active-lyric-pill > p:first-child {
-  color: #1d1a4a !important;
-  -webkit-text-fill-color: #1d1a4a !important;
+  color: var(--tk-ink) !important;
+  -webkit-text-fill-color: var(--tk-ink) !important;
   background: none !important;
   text-shadow: none !important;
   filter: none !important;
@@ -512,13 +608,13 @@ html[data-theme-style="sakuga"] body {
 }
 
 [data-theme-style="sakuga"] .active-lyric-pill > p:not(:first-child) {
-  color: #c81e6a !important;
-  -webkit-text-fill-color: #c81e6a !important;
+  color: var(--tk-pink-text) !important;
+  -webkit-text-fill-color: var(--tk-pink-text) !important;
 }
 
 [data-theme-style="sakuga"] .lyric-line-item:not(.active-lyric-pill) > p {
-  color: #565190 !important;
-  -webkit-text-fill-color: #565190 !important;
+  color: var(--tk-t4) !important;
+  -webkit-text-fill-color: var(--tk-t4) !important;
   background: none !important;
   text-shadow: none !important;
   filter: none !important;
@@ -533,21 +629,21 @@ html[data-theme-style="sakuga"] body {
 
 @media (hover: hover) and (pointer: fine) {
   [data-theme-style="sakuga"] .lyric-line-item:not(.active-lyric-pill):hover > p {
-    color: #1d1a4a !important;
-    -webkit-text-fill-color: #1d1a4a !important;
+    color: var(--tk-ink) !important;
+    -webkit-text-fill-color: var(--tk-ink) !important;
   }
 }
 
 /* mobile full player: inked cover, visible bars (their fills are inline white) */
 [data-theme-style="sakuga"] .mobile-fullview-overlay .aspect-square.rounded-2xl {
-  border: 3px solid #1d1a4a;
-  box-shadow: 7px 8px 0 #b8b3ff !important;
+  border: 3px solid var(--tk-ink);
+  box-shadow: 7px 8px 0 var(--tk-shadow) !important;
 }
 
 [data-theme-style="sakuga"] .mobile-fullview-overlay .h-\[3px\].rounded-full {
   height: 6px;
-  background: #c9cbe0 !important;
-  box-shadow: 0 0 0 1.5px #1d1a4a;
+  background: var(--tk-track) !important;
+  box-shadow: 0 0 0 1.5px var(--tk-ink);
 }
 
 [data-theme-style="sakuga"] .mobile-fullview-overlay .h-\[3px\].rounded-full > * {
@@ -560,14 +656,14 @@ html[data-theme-style="sakuga"] body {
 }
 
 [data-theme-style="sakuga"] .mobile-fullview-overlay .touch-pan-y > div[style*="opacity: 0."] p {
-  color: #6a65a3 !important;
+  color: var(--tk-t5) !important;
 }
 
 /* mobile bottom nav: an outlined white capsule like the library's controls */
 [data-theme-style="sakuga"] .liquid-nav {
   background: var(--sk-card-bg) !important;
-  border: 2.5px solid #1d1a4a !important;
-  box-shadow: 5px 6px 0 #b8b3ff !important;
+  border: 2.5px solid var(--tk-ink) !important;
+  box-shadow: 5px 6px 0 var(--tk-shadow) !important;
 }
 
 [data-theme-style="sakuga"] .liquid-nav > div {
@@ -577,8 +673,8 @@ html[data-theme-style="sakuga"] body {
 
 [data-theme-style="sakuga"] .mobile-drawer {
   background: var(--sk-card-bg) !important;
-  border-right: 2.5px solid #1d1a4a !important;
-  box-shadow: 6px 0 0 #b8b3ff !important;
+  border-right: 2.5px solid var(--tk-ink) !important;
+  box-shadow: 6px 0 0 var(--tk-shadow) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }

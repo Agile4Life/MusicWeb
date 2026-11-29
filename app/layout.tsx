@@ -101,6 +101,10 @@ export default function RootLayout({
                   var savedStyle = localStorage.getItem('musicweb-theme-style');
                   var style = ["classic","liquid-glass","minimal-flat","sakuga"].indexOf(savedStyle) >= 0 ? savedStyle : 'minimal-flat';
                   root.setAttribute('data-theme-style', style);
+                  var tones = { sand: '#E3D9C3', milktea: '#D6C8B4', dusk: '#CBC6DC', night: '#2A2640' };
+                  var tone = localStorage.getItem('musicweb-sakuga-tone');
+                  if (!tones[tone]) tone = 'dusk';
+                  root.setAttribute('data-sakuga-tone', tone);
                   var savedCursor = localStorage.getItem('musicweb-cursor-style');
                   root.setAttribute('data-cursor', savedCursor || 'default');
                   if (localStorage.getItem('has_seen_onboarding') === 'true' || localStorage.getItem('musicweb-gaming-mode') === 'true' || localStorage.getItem('musicweb_gaming_mode') === 'true') {
@@ -141,7 +145,7 @@ export default function RootLayout({
                   root.style.setProperty('--spotify-glow-rgb', t[7]);
                   var metaTheme = document.querySelector('meta[name="theme-color"]');
                   if (metaTheme) {
-                    metaTheme.setAttribute('content', style === 'minimal-flat' ? '#141017' : style === 'sakuga' ? '#F7F1E3' : t[3]);
+                    metaTheme.setAttribute('content', style === 'minimal-flat' ? '#141017' : style === 'sakuga' ? tones[tone] : t[3]);
                   }
                 } catch (e) {}
               })();

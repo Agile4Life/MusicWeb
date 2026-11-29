@@ -7,6 +7,7 @@ import { Palette, Check, MousePointer, Sliders, Eye, Waves, Disc, Layers, Zap } 
 import { useLanguage } from '@/components/i18n/LanguageContext'
 import { CURSOR_CONFIGS } from '@/lib/cursors'
 import { RefractionMode } from '@/lib/theme/liquidGlassFilters'
+import { SAKUGA_TONES, type SakugaTone } from '@/lib/sakuga/tones'
 
 export function ThemeSelector() {
   const {
@@ -18,6 +19,8 @@ export function ThemeSelector() {
     setThemeStyle,
     liquidGlassConfig,
     setLiquidGlassConfig,
+    sakugaTone,
+    setSakugaTone,
   } = useTheme()
   const { t } = useLanguage()
 
@@ -185,10 +188,10 @@ export function ThemeSelector() {
           {/* Sakuga (anime impact frames) Option */}
           <button
             onClick={() => setThemeStyle('sakuga')}
-            style={themeStyle === 'sakuga' ? { boxShadow: '0 0 0 2.5px #1D1A4A, 6px 7px 0 2px #B8B3FF' } : undefined}
+            style={themeStyle === 'sakuga' ? { boxShadow: '0 0 0 2.5px var(--tk-ink, #1D1A4A), 6px 7px 0 2px var(--tk-shadow, #B8B3FF)' } : undefined}
             className={`relative flex items-center gap-3.5 p-4 rounded-2xl transition-[transform,box-shadow,background-color,border-color] duration-150 ease-[var(--ease-out)] active:scale-[0.98] cursor-pointer text-left border ${
               themeStyle === 'sakuga'
-                ? 'border-transparent bg-white text-[#1D1A4A]'
+                ? 'border-transparent bg-[var(--elevation-1-bg)] text-white'
                 : 'border-white/[0.06] bg-[var(--elevation-2-bg)] hover:bg-white/[0.06] hover:border-white/15'
             }`}
           >
@@ -196,7 +199,7 @@ export function ThemeSelector() {
               <Zap className="w-5 h-5 text-[#FF5FA8]" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className={`font-bold text-xs truncate ${themeStyle === 'sakuga' ? 'text-[#1D1A4A]' : 'text-white'}`}>Sakuga Paper</p>
+              <p className={`font-bold text-xs truncate text-white`}>Sakuga Paper</p>
               <p className="text-[11px] text-slate-400 truncate">Hiệu ứng anime ドン!</p>
             </div>
             <div
@@ -209,6 +212,47 @@ export function ThemeSelector() {
             </div>
           </button>
         </div>
+
+        {/* Sakuga paper tone */}
+        {themeStyle === 'sakuga' && (
+          <div className="flex flex-col gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] mt-1">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
+              <Palette className="w-3.5 h-3.5 text-[var(--primary-spotify)]" aria-hidden="true" />
+              Tông nền Sakuga
+            </div>
+            <div role="radiogroup" aria-label="Tông nền Sakuga" className="grid grid-cols-2 @[560px]:grid-cols-4 gap-2">
+              {(Object.keys(SAKUGA_TONES) as SakugaTone[]).map((id) => {
+                const tone = SAKUGA_TONES[id]
+                const selected = sakugaTone === id
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setSakugaTone(id)}
+                    className="flex flex-col gap-2 p-2 rounded-xl text-left cursor-pointer active:scale-[0.98] transition-transform duration-150"
+                    style={{
+                      background: tone.page,
+                      border: `2px solid ${selected ? '#F0479A' : tone.ink}`,
+                      boxShadow: selected ? `3px 4px 0 #F0479A` : 'none',
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-7 rounded-lg"
+                      style={{ background: tone.card, border: `2px solid ${tone.ink}` }}
+                    />
+                    <span className="flex flex-col">
+                      <span className="text-[11px] font-bold" style={{ color: tone.ink }}>{tone.name}</span>
+                      <span className="text-[10px]" style={{ color: tone.ink, opacity: 0.8 }}>{tone.desc}</span>
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Liquid Glass Fine-tuning options */}
         {themeStyle === 'liquid-glass' && (
@@ -548,10 +592,10 @@ export function ThemeSelector() {
               <Palette className="w-4 h-4" />
             </div>
             <div>
-              <p className={`font-bold ${themeStyle === 'sakuga' ? 'text-[#1D1A4A]' : 'text-[#F4ECE1]'}`}>{themeStyle === 'sakuga' ? 'Bảng màu Mực & Hồng cố định' : 'Bảng màu Vinyl cố định'}</p>
-              <p className={`text-[11px] ${themeStyle === 'sakuga' ? 'text-[#5B568F]' : 'text-[#B9AC9C]'}`}>
+              <p className={`font-bold ${themeStyle === 'sakuga' ? 'text-white' : 'text-[#F4ECE1]'}`}>{themeStyle === 'sakuga' ? 'Bảng màu Mực & Hồng cố định' : 'Bảng màu Vinyl cố định'}</p>
+              <p className={`text-[11px] ${themeStyle === 'sakuga' ? 'text-slate-300' : 'text-[#B9AC9C]'}`}>
                 {themeStyle === 'sakuga'
-                  ? 'Chế độ Sakuga Paper dùng giấy trắng, nét mực tím và điểm nhấn hồng như khung hình anime'
+                  ? 'Nét mực, bóng cứng và điểm nhấn hồng như khung hình anime. Chọn tông nền ở ô phía trên.'
                   : 'Chế độ Minimal Editorial sử dụng bảng màu Hổ Phách & Tím Mận cổ điển cố định'}
               </p>
             </div>

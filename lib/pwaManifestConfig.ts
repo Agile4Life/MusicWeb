@@ -1,3 +1,5 @@
+import { SAKUGA_TONES, currentSakugaTone } from '@/lib/sakuga/tones'
+
 /**
  * Canonical Minimal Editorial (Vinyl Studio) PWA color tokens & iOS Standalone helpers.
  */
@@ -23,7 +25,7 @@ export function resolvePwaThemeColor(themeStyle: string, fallbackBgSpace?: strin
   if (themeStyle === 'minimal-flat') {
     return MINIMAL_EDITORIAL_PWA_COLORS.background
   }
-  if (themeStyle === 'sakuga') return '#F7F1E3'
+  if (themeStyle === 'sakuga') return SAKUGA_TONES[currentSakugaTone()].page
   return fallbackBgSpace || MINIMAL_EDITORIAL_PWA_COLORS.background
 }
 

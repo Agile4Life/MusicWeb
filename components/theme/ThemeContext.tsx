@@ -391,6 +391,7 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
 import { CURSOR_CONFIGS } from '@/lib/cursors'
 import { RefractionMode } from '@/lib/theme/liquidGlassFilters'
 import { syncDocumentThemeColor } from '@/lib/pwaManifestConfig'
+import { SAKUGA_TONES, SAKUGA_TONE_STORAGE_KEY, DEFAULT_SAKUGA_TONE, isSakugaTone, type SakugaTone } from '@/lib/sakuga/tones'
 
 export type CursorStyle = string
 
@@ -437,6 +438,8 @@ interface ThemeContextType {
   setLiquidGlassConfig: (config: Partial<LiquidGlassConfig>) => void
   gamingMode: boolean
   setGamingMode: (enabled: boolean) => void
+  sakugaTone: SakugaTone
+  setSakugaTone: (tone: SakugaTone) => void
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
@@ -447,6 +450,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [themeStyle, setThemeStyleState] = useState<ThemeStyle>('minimal-flat')
   const [liquidGlassConfig, setLiquidGlassConfigState] = useState<LiquidGlassConfig>(DEFAULT_LIQUID_GLASS_CONFIG)
   const [gamingMode, setGamingModeState] = useState<boolean>(false)
+  const [sakugaTone, setSakugaToneState] = useState<SakugaTone>(DEFAULT_SAKUGA_TONE)
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('musicweb-theme') as ThemeId
@@ -486,6 +490,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       }
     }
     setLiquidGlassConfigState(currentGlassConfig)
+
+    const savedTone = localStorage.getItem(SAKUGA_TONE_STORAGE_KEY)
+    const initialTone = isSakugaTone(savedTone) ? savedTone : DEFAULT_SAKUGA_TONE
+    setSakugaToneState(initialTone)
+    document.documentElement.setAttribute('data-sakuga-tone', initialTone)
 
     const savedGaming = localStorage.getItem('musicweb-gaming-mode')
     if (savedGaming === 'true') {
@@ -650,6 +659,15 @@ function hexToRgbTuple(hex: string): string {
     }
   }
 
+  const setSakugaTone = (tone: SakugaTone) => {
+    if (!isSakugaTone(tone)) return
+    setSakugaToneState(tone)
+    localStorage.setItem(SAKUGA_TONE_STORAGE_KEY, tone)
+    const root = document.documentElement
+    root.setAttribute('data-sakuga-tone', tone)
+    syncDocumentThemeColor((root.getAttribute('data-theme-style') as ThemeStyle) || themeStyle, THEMES[themeId]?.bgSpace)
+  }
+
   const setGamingMode = (enabled: boolean) => {
     setGamingModeState(enabled)
     localStorage.setItem('musicweb-gaming-mode', enabled ? 'true' : 'false')
@@ -681,7 +699,7 @@ function hexToRgbTuple(hex: string): string {
             accentColor: '#FF5FA8',
             glowColor: '#FF5FA8',
             secondaryColor: '#8F8DF7',
-            bgSpace: '#F7F1E3',
+            bgSpace: SAKUGA_TONES[sakugaTone].page,
             glowShadow: 'rgba(184, 179, 255, 0.9)',
             gradient1: 'rgba(255, 95, 168, 0.16)',
             gradient2: 'rgba(143, 141, 247, 0.14)',
@@ -704,6 +722,8 @@ function hexToRgbTuple(hex: string): string {
         setLiquidGlassConfig,
         gamingMode,
         setGamingMode,
+        sakugaTone,
+        setSakugaTone,
       }}
     >
       {children}
