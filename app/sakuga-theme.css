@@ -931,3 +931,39 @@ html[data-theme-style="sakuga"] body {
   color: var(--tk-t2) !important;
   font-weight: 700;
 }
+
+/* ================================================================
+   Up-next list (fullview): same language as track rows
+   ================================================================ */
+[data-theme-style="sakuga"] .up-next-list .cv-auto {
+  border-width: 2px !important;
+  border-color: transparent !important;
+  border-radius: 12px !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme-style="sakuga"] .up-next-list .cv-auto:not(.queue-track-current):hover {
+    background: var(--tk-card) !important;
+    border-color: var(--tk-ink) !important;
+    box-shadow: 3px 4px 0 var(--tk-shadow) !important;
+  }
+}
+
+/* the current track: violet-tinted raised strip, solid pink bar on its left edge */
+[data-theme-style="sakuga"] .up-next-list .cv-auto.queue-track-current {
+  background: color-mix(in srgb, #8f8df7 30%, var(--tk-card)) !important;
+  border-color: var(--tk-ink) !important;
+  box-shadow: inset 5px 0 0 #f0479a, 3px 4px 0 var(--tk-shadow) !important;
+  color: var(--tk-ink) !important;
+}
+
+[data-theme-style="sakuga"] .up-next-list .cv-auto.queue-track-current p:first-of-type,
+[data-theme-style="sakuga"] .up-next-list .cv-auto.queue-track-current .truncate:first-child {
+  color: var(--tk-ink) !important;
+  font-weight: 700 !important;
+}
+
+[data-theme-style="sakuga"] .up-next-list .cv-auto > div:first-child {
+  border: 2px solid var(--tk-ink) !important;
+  box-shadow: none !important;
+}
