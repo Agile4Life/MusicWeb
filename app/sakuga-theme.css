@@ -12,7 +12,7 @@
   --tk-card: #dcd8ea;
   --tk-s2: #d3cee3;
   --tk-s3: #c2bcd6;
-  --tk-shadow: #9a93e6;
+  --tk-shadow: rgba(29, 26, 74, 0.32);
   --tk-current: #f3dbe8;
   --tk-header: rgba(203, 198, 220, 0.94);
   --tk-track: #c9cbe0;
@@ -35,7 +35,7 @@
   --tk-card: #ede5d3;
   --tk-s2: #e6dcc7;
   --tk-s3: #dcd0b8;
-  --tk-shadow: #b8b3ff;
+  --tk-shadow: rgba(29, 26, 74, 0.32);
   --tk-current: #f6dfe9;
   --tk-header: rgba(227, 217, 195, 0.94);
   --tk-track: #cfc4ab;
@@ -48,7 +48,7 @@
   --tk-card: #e4d9c8;
   --tk-s2: #dccfbc;
   --tk-s3: #cdbda6;
-  --tk-shadow: #a9a0e8;
+  --tk-shadow: rgba(42, 31, 61, 0.32);
   --tk-current: #f0d6e2;
   --tk-header: rgba(214, 200, 180, 0.94);
   --tk-track: #c2b29b;
@@ -70,7 +70,7 @@
   --tk-card: #353050;
   --tk-s2: #3d3760;
   --tk-s3: #48416e;
-  --tk-shadow: #5a4fd8;
+  --tk-shadow: rgba(6, 4, 18, 0.55);
   --tk-current: #4b2f58;
   --tk-header: rgba(42, 38, 64, 0.94);
   --tk-track: #4a446e;
@@ -160,7 +160,7 @@
   --accent: #8f8df7 !important;
   --accent-secondary: #ff5fa8 !important;
   --accent-dim: rgba(255, 95, 168, 0.14) !important;
-  --theme-glow-shadow: rgba(184, 179, 255, 0.9) !important;
+  --theme-glow-shadow: var(--tk-shadow) !important;
   --theme-neon-from: #8f8df7 !important;
   --theme-neon-to: #ff5fa8 !important;
   --theme-gradient-1: transparent !important;
@@ -416,7 +416,7 @@ html[data-theme-style="sakuga"] body {
   [data-theme-style="sakuga"] .media-card:hover,
   [data-theme-style="sakuga"] .album-3d-card:hover {
     border-color: var(--tk-ink) !important;
-    box-shadow: 8px 9px 0 #ff5fa8 !important;
+    box-shadow: 8px 9px 0 var(--tk-shadow) !important;
     translate: -2px -2px;
   }
 }
@@ -823,7 +823,7 @@ html[data-theme-style="sakuga"] body {
 
 [data-theme-style="sakuga"] button[class*="rounded-full"]:has(> span.absolute.inset-0[class*="bg-gradient-to-r"]) {
   color: var(--tk-on-violet);
-  box-shadow: 3px 4px 0 #f0479a;
+  box-shadow: 3px 4px 0 var(--tk-shadow);
 }
 
 /* the SoundCloud genre chips use their own classes */
@@ -837,5 +837,5 @@ html[data-theme-style="sakuga"] body {
 [data-theme-style="sakuga"] .sc-genre-chip--active {
   background: #8f8df7 !important;
   color: var(--tk-on-violet) !important;
-  box-shadow: 3px 4px 0 #f0479a !important;
+  box-shadow: 3px 4px 0 var(--tk-shadow) !important;
 }

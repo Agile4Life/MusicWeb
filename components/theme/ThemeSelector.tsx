@@ -235,7 +235,7 @@ export function ThemeSelector() {
                     style={{
                       background: tone.page,
                       border: `2px solid ${selected ? '#F0479A' : tone.ink}`,
-                      boxShadow: selected ? `3px 4px 0 #F0479A` : 'none',
+                      boxShadow: selected ? '3px 4px 0 rgba(29, 26, 74, 0.32)' : 'none',
                     }}
                   >
                     <span
