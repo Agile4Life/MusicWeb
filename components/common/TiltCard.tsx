@@ -40,7 +40,7 @@ function subscribeMinimalFlat(callback: () => void) {
 function getMinimalFlatSnapshot() {
   return (
     typeof document !== 'undefined' &&
-    document.documentElement.getAttribute('data-theme-style') === 'minimal-flat'
+    ['minimal-flat', 'sakuga'].includes(document.documentElement.getAttribute('data-theme-style') ?? '')
   )
 }
 
@@ -108,7 +108,7 @@ export function TiltCard({
       if (!tiltEnabled || e.pointerType !== 'mouse') return
       if (
         typeof document !== 'undefined' &&
-        document.documentElement.getAttribute('data-theme-style') === 'minimal-flat'
+        ['minimal-flat', 'sakuga'].includes(document.documentElement.getAttribute('data-theme-style') ?? '')
       ) {
         return
       }

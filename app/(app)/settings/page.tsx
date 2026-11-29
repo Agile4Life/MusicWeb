@@ -10,6 +10,7 @@ import { createClient } from '@/lib/supabase/client'
 import { useCurrentUser } from '@/components/auth/CurrentUserContext'
 import { getValidUserId, isAdmin as checkIsAdmin } from '@/lib/accessControl'
 import { useTheme } from '@/components/theme/ThemeContext'
+import { SakugaSwitch } from '@/components/theme/SakugaSwitch'
 import { Volume2, Globe, Bell, Mail, Edit2, Gamepad2, CheckCircle2, Keyboard } from 'lucide-react'
 
 function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -102,25 +103,34 @@ export default function SettingsPage() {
             <p className="text-xs font-bold text-white">{t('auto_play')}</p>
             <p className="text-[11px] text-slate-400">{t('auto_play_desc')}</p>
           </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={autoPlayNext}
-            onClick={() => {
-              const value = !autoPlayNext
+          <SakugaSwitch
+            checked={autoPlayNext}
+            label={t('auto_play')}
+            onChange={(value) => {
               setAutoPlayNext(value)
               void saveSettings({ auto_play: value })
             }}
-            className={`w-11 h-6 rounded-full p-1 transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] shrink-0 cursor-pointer ${
-              autoPlayNext ? 'bg-[var(--primary-spotify,#06b6d4)]' : 'bg-white/20'
-            }`}
           >
-            <div
-              className={`w-4 h-4 rounded-full bg-white/90 shadow-sm transition-transform duration-200 ease-[var(--ease-out)] ${
-                autoPlayNext ? 'translate-x-5' : 'translate-x-0'
+            <button
+              type="button"
+              role="switch"
+              aria-checked={autoPlayNext}
+              onClick={() => {
+                const value = !autoPlayNext
+                setAutoPlayNext(value)
+                void saveSettings({ auto_play: value })
+              }}
+              className={`w-11 h-6 rounded-full p-1 transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] shrink-0 cursor-pointer ${
+                autoPlayNext ? 'bg-[var(--primary-spotify,#06b6d4)]' : 'bg-white/20'
               }`}
-            />
-          </button>
+            >
+              <div
+                className={`w-4 h-4 rounded-full bg-white/90 shadow-sm transition-transform duration-200 ease-[var(--ease-out)] ${
+                  autoPlayNext ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </SakugaSwitch>
         </div>
       </div>
 
@@ -152,22 +162,24 @@ export default function SettingsPage() {
               Khi bật, chuyển sang tab khác sẽ tự động tắt toàn bộ giao diện (hiệu ứng, sidebar, player bar...) để giảm RAM. Nhạc vẫn phát bình thường, dùng phím media trên bàn phím/Windows để chuyển bài.
             </p>
           </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={gamingMode}
-            id="gaming-mode-toggle"
-            onClick={() => setGamingMode(!gamingMode)}
-            className={`w-11 h-6 rounded-full p-1 transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] shrink-0 cursor-pointer ${
-              gamingMode ? 'bg-[var(--primary-spotify,#06b6d4)]' : 'bg-white/20'
-            }`}
-          >
-            <div
-              className={`w-4 h-4 rounded-full bg-white/90 shadow-sm transition-transform duration-200 ease-[var(--ease-out)] ${
-                gamingMode ? 'translate-x-5' : 'translate-x-0'
+          <SakugaSwitch checked={gamingMode} label="Gaming Mode" id="gaming-mode-toggle" onChange={setGamingMode}>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={gamingMode}
+              id="gaming-mode-toggle"
+              onClick={() => setGamingMode(!gamingMode)}
+              className={`w-11 h-6 rounded-full p-1 transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] shrink-0 cursor-pointer ${
+                gamingMode ? 'bg-[var(--primary-spotify,#06b6d4)]' : 'bg-white/20'
               }`}
-            />
-          </button>
+            >
+              <div
+                className={`w-4 h-4 rounded-full bg-white/90 shadow-sm transition-transform duration-200 ease-[var(--ease-out)] ${
+                  gamingMode ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </SakugaSwitch>
         </div>
 
         <AnimatePresence initial={false}>

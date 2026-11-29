@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { useTheme, THEMES, ThemeId } from './ThemeContext'
-import { Palette, Check, MousePointer, Sliders, Eye, Waves, Disc, Layers } from 'lucide-react'
+import { Palette, Check, MousePointer, Sliders, Eye, Waves, Disc, Layers, Zap } from 'lucide-react'
 import { useLanguage } from '@/components/i18n/LanguageContext'
 import { CURSOR_CONFIGS } from '@/lib/cursors'
 import { RefractionMode } from '@/lib/theme/liquidGlassFilters'
@@ -73,7 +73,7 @@ export function ThemeSelector() {
           <span>Phong cách giao diện</span>
         </div>
 
-        <div className="grid grid-cols-1 @[560px]:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 @[560px]:grid-cols-2 @[900px]:grid-cols-4 gap-3">
           {/* Liquid Glass Option */}
           <button
             onClick={() => setThemeStyle('liquid-glass')}
@@ -177,6 +177,32 @@ export function ThemeSelector() {
                 themeStyle === 'minimal-flat'
                   ? 'opacity-100 scale-100'
                   : 'opacity-0 scale-[0.85] pointer-events-none'
+              }`}
+            >
+              <Check className="w-2.5 h-2.5 stroke-[3]" />
+            </div>
+          </button>
+          {/* Sakuga (anime impact frames) Option */}
+          <button
+            onClick={() => setThemeStyle('sakuga')}
+            style={themeStyle === 'sakuga' ? { boxShadow: '0 0 0 2.5px #1D1A4A, 6px 7px 0 2px #B8B3FF' } : undefined}
+            className={`relative flex items-center gap-3.5 p-4 rounded-2xl transition-[transform,box-shadow,background-color,border-color] duration-150 ease-[var(--ease-out)] active:scale-[0.98] cursor-pointer text-left border ${
+              themeStyle === 'sakuga'
+                ? 'border-transparent bg-white text-[#1D1A4A]'
+                : 'border-white/[0.06] bg-[var(--elevation-2-bg)] hover:bg-white/[0.06] hover:border-white/15'
+            }`}
+          >
+            <div className="w-10 h-10 rounded-xl bg-[#FF5FA8]/15 border-2 border-[#B8B3FF]/60 flex items-center justify-center shrink-0">
+              <Zap className="w-5 h-5 text-[#FF5FA8]" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className={`font-bold text-xs truncate ${themeStyle === 'sakuga' ? 'text-[#1D1A4A]' : 'text-white'}`}>Sakuga Paper</p>
+              <p className="text-[11px] text-slate-400 truncate">Hiệu ứng anime ドン!</p>
+            </div>
+            <div
+              aria-hidden={themeStyle !== 'sakuga'}
+              className={`w-4 h-4 rounded-full flex items-center justify-center text-white bg-[#FF5FA8] shrink-0 transition-[opacity,transform] duration-[180ms] ease-[var(--ease-out)] ${
+                themeStyle === 'sakuga' ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.85] pointer-events-none'
               }`}
             >
               <Check className="w-2.5 h-2.5 stroke-[3]" />
@@ -448,7 +474,7 @@ export function ThemeSelector() {
       </div>
 
       {/* Color Themes Section */}
-      {themeStyle !== 'minimal-flat' ? (
+      {themeStyle !== 'minimal-flat' && themeStyle !== 'sakuga' ? (
         <div className="flex flex-col gap-4 pt-4 border-t border-white/[0.08]">
           <div className="flex items-center gap-2 text-sm font-bold text-white">
             <Palette className="w-4 h-4 text-[var(--primary-spotify,#06b6d4)]" />
@@ -508,14 +534,26 @@ export function ThemeSelector() {
           </div>
         </div>
       ) : (
-        <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#E8A94F]/10 border border-[#E8A94F]/25 text-xs text-slate-300">
+        <div
+          className={`flex items-center justify-between p-3.5 rounded-2xl text-xs text-slate-300 border ${
+            themeStyle === 'sakuga' ? 'bg-[#FF5FA8]/10 border-[#FF5FA8]/30' : 'bg-[#E8A94F]/10 border-[#E8A94F]/25'
+          }`}
+        >
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#E8A94F]/20 flex items-center justify-center text-[#E8A94F] shrink-0">
+            <div
+              className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                themeStyle === 'sakuga' ? 'bg-[#FF5FA8]/20 text-[#FF5FA8]' : 'bg-[#E8A94F]/20 text-[#E8A94F]'
+              }`}
+            >
               <Palette className="w-4 h-4" />
             </div>
             <div>
-              <p className="font-bold text-[#F4ECE1]">Bảng màu Vinyl cố định</p>
-              <p className="text-[11px] text-[#B9AC9C]">Chế độ Minimal Editorial sử dụng bảng màu Hổ Phách & Tím Mận cổ điển cố định</p>
+              <p className={`font-bold ${themeStyle === 'sakuga' ? 'text-[#1D1A4A]' : 'text-[#F4ECE1]'}`}>{themeStyle === 'sakuga' ? 'Bảng màu Mực & Hồng cố định' : 'Bảng màu Vinyl cố định'}</p>
+              <p className={`text-[11px] ${themeStyle === 'sakuga' ? 'text-[#5B568F]' : 'text-[#B9AC9C]'}`}>
+                {themeStyle === 'sakuga'
+                  ? 'Chế độ Sakuga Paper dùng giấy trắng, nét mực tím và điểm nhấn hồng như khung hình anime'
+                  : 'Chế độ Minimal Editorial sử dụng bảng màu Hổ Phách & Tím Mận cổ điển cố định'}
+              </p>
             </div>
           </div>
         </div>

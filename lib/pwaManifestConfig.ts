@@ -23,6 +23,7 @@ export function resolvePwaThemeColor(themeStyle: string, fallbackBgSpace?: strin
   if (themeStyle === 'minimal-flat') {
     return MINIMAL_EDITORIAL_PWA_COLORS.background
   }
+  if (themeStyle === 'sakuga') return '#F7F1E3'
   return fallbackBgSpace || MINIMAL_EDITORIAL_PWA_COLORS.background
 }
 

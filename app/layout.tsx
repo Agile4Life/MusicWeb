@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from 'next'
 import { Space_Grotesk, Inter, JetBrains_Mono, Fraunces, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
+import './sakuga-theme.css'
 
 import { SessionProvider } from '@/components/auth/SessionProvider'
 import { ThemeProvider } from '@/components/theme/ThemeContext'
 import { LanguageProvider } from '@/components/i18n/LanguageContext'
 import { CustomCursor } from '@/components/theme/CustomCursor'
+import { SakugaEngine } from '@/components/theme/SakugaEngine'
 import { WebIntroSplash } from '@/components/ui/WebIntroSplash'
 import { MotionProvider } from '@/components/providers/MotionProvider'
 
@@ -97,7 +99,7 @@ export default function RootLayout({
                 try {
                   var root = document.documentElement;
                   var savedStyle = localStorage.getItem('musicweb-theme-style');
-                  var style = ["classic","liquid-glass","minimal-flat"].indexOf(savedStyle) >= 0 ? savedStyle : 'minimal-flat';
+                  var style = ["classic","liquid-glass","minimal-flat","sakuga"].indexOf(savedStyle) >= 0 ? savedStyle : 'minimal-flat';
                   root.setAttribute('data-theme-style', style);
                   var savedCursor = localStorage.getItem('musicweb-cursor-style');
                   root.setAttribute('data-cursor', savedCursor || 'default');
@@ -139,7 +141,7 @@ export default function RootLayout({
                   root.style.setProperty('--spotify-glow-rgb', t[7]);
                   var metaTheme = document.querySelector('meta[name="theme-color"]');
                   if (metaTheme) {
-                    metaTheme.setAttribute('content', style === 'minimal-flat' ? '#141017' : t[3]);
+                    metaTheme.setAttribute('content', style === 'minimal-flat' ? '#141017' : style === 'sakuga' ? '#F7F1E3' : t[3]);
                   }
                 } catch (e) {}
               })();
@@ -154,6 +156,7 @@ export default function RootLayout({
               <ThemeProvider>
                 <WebIntroSplash />
                 <CustomCursor />
+                <SakugaEngine />
                 {children}
               </ThemeProvider>
             </LanguageProvider>

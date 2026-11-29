@@ -1,7 +1,7 @@
 'use client'
 
 import React, { createContext, useContext, useState, useEffect } from 'react'
-export type ThemeStyle = 'classic' | 'liquid-glass' | 'minimal-flat'
+export type ThemeStyle = 'classic' | 'liquid-glass' | 'minimal-flat' | 'sakuga'
 
 export type ThemeId =
   | 'slate'
@@ -465,7 +465,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
 
     const savedStyle = localStorage.getItem('musicweb-theme-style') as ThemeStyle
-    const initialStyle: ThemeStyle = savedStyle === 'classic' || savedStyle === 'liquid-glass' || savedStyle === 'minimal-flat' ? savedStyle : 'minimal-flat'
+    const initialStyle: ThemeStyle = savedStyle === 'classic' || savedStyle === 'liquid-glass' || savedStyle === 'minimal-flat' || savedStyle === 'sakuga' ? savedStyle : 'minimal-flat'
     setThemeStyleState(initialStyle)
 
     const savedGlassConfig = localStorage.getItem('musicweb-liquid-config')
@@ -673,7 +673,23 @@ function hexToRgbTuple(hex: string): string {
           neonFrom: '#F4ECE1',
           neonTo: '#E8A94F',
         }
-      : baseTheme
+      : themeStyle === 'sakuga'
+        ? {
+            ...baseTheme,
+            baseH: '245',
+            baseS: '48%',
+            accentColor: '#FF5FA8',
+            glowColor: '#FF5FA8',
+            secondaryColor: '#8F8DF7',
+            bgSpace: '#F7F1E3',
+            glowShadow: 'rgba(184, 179, 255, 0.9)',
+            gradient1: 'rgba(255, 95, 168, 0.16)',
+            gradient2: 'rgba(143, 141, 247, 0.14)',
+            gradient3: 'rgba(184, 179, 255, 0.06)',
+            neonFrom: '#8F8DF7',
+            neonTo: '#FF5FA8',
+          }
+        : baseTheme
 
   return (
     <ThemeContext.Provider

@@ -88,6 +88,11 @@ const ToastNotificationItem = React.forwardRef<HTMLDivElement, ToastNotification
     }, [duration, item.id, onDismiss])
 
     useEffect(() => {
+      // Sakuga theme: lets the effects layer land this toast in dust (no-op in other themes)
+      window.dispatchEvent(new CustomEvent('sakuga:toast', { detail: item.id }))
+    }, [item.id])
+
+    useEffect(() => {
       resume()
 
       const handleVisibilityChange = () => {
@@ -118,6 +123,7 @@ const ToastNotificationItem = React.forwardRef<HTMLDivElement, ToastNotification
     return (
       <motion.div
         ref={ref}
+        data-toast-id={item.id}
         layout="position"
         role="alert"
         data-testid="toast-notification"
