@@ -191,6 +191,35 @@
   --elev-4: var(--sk-hard) !important;
   --glow-accent: none !important;
   color-scheme: var(--tk-scheme);
+
+  /* the library's own controls (toggle, progress) follow the tone */
+  --sk-card: var(--tk-card);
+  --sk-ink: var(--tk-ink);
+  --sk-dim: var(--tk-t4);
+  --sk-soft: var(--tk-shadow);
+  --sk-track: var(--tk-track);
+  --sk-pri-ink: var(--tk-on-violet);
+}
+
+/* page-change loader: the library's progress bar floats over the top of the content, never blocking it */
+.sakuga-route-loader {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  z-index: 70;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 180ms ease;
+  /* a floating comic panel, so the cloud and ゴゴゴゴ don't tangle with the page underneath */
+  padding: 0 28px 6px;
+  border-radius: 18px;
+  background: var(--tk-card);
+  border: 2.5px solid var(--tk-ink);
+  box-shadow: 6px 7px 0 var(--tk-shadow);
+}
+
+.sakuga-route-loader[data-visible="false"] {
+  opacity: 0;
 }
 
 /* solid white surfaces (white pill buttons) stay paper, outlined like the library's buttons */
@@ -715,4 +744,98 @@ html[data-theme-style="sakuga"] body {
   [data-theme-style="sakuga"] .sk-pop {
     animation: none;
   }
+}
+
+/* ================================================================
+   First-visit intro: paper backdrop, comic-panel plaque, the library's progress bar
+   ================================================================ */
+[data-theme-style="sakuga"] .intro-splash-backdrop {
+  background:
+    radial-gradient(circle at 1px 1px, var(--tk-dots) 1.1px, transparent 1.5px) 0 0 / 14px 14px,
+    radial-gradient(640px 380px at 50% 20%, rgba(255, 95, 168, 0.14), transparent 62%),
+    var(--tk-page);
+}
+
+[data-theme-style="sakuga"] .intro-splash-backdrop::before,
+[data-theme-style="sakuga"] .intro-splash-ambient,
+[data-theme-style="sakuga"] .intro-splash-orbits,
+[data-theme-style="sakuga"] .intro-plaque-highlight,
+[data-theme-style="sakuga"] .intro-plaque-shimmer,
+[data-theme-style="sakuga"] .intro-icon-halo {
+  display: none;
+}
+
+[data-theme-style="sakuga"] .intro-splash-plaque {
+  flex-wrap: wrap;
+  overflow: visible;
+  width: 380px;
+  background: var(--tk-card);
+  border: 3px solid var(--tk-ink);
+  box-shadow: 8px 9px 0 var(--tk-shadow);
+}
+
+[data-theme-style="sakuga"] .intro-icon-frame {
+  border: 2.5px solid var(--tk-ink);
+  box-shadow: 3px 4px 0 var(--tk-shadow);
+}
+
+[data-theme-style="sakuga"] .intro-plaque-divider {
+  background: var(--tk-ink);
+  opacity: 0.4;
+}
+
+/* the bar gets its own row; its element keeps room above for the cloud, so pull it up into the plaque */
+.intro-sakuga-progress {
+  flex-basis: 100%;
+  display: flex;
+  justify-content: center;
+  margin: -46px 0 -30px;
+}
+
+[data-theme-style="sakuga"] .intro-equalizer-bar,
+[data-theme-style="sakuga"] .intro-sound-rule {
+  background: var(--tk-ink);
+}
+
+/* ================================================================
+   Chips / pill filters (genre tabs, option pills): the library's secondary button,
+   and the picked one is the raised violet tab, like the sidebar
+   ================================================================ */
+[data-theme-style="sakuga"] button[class*="rounded-full"][class*="border"]:not(.player-play-btn):not(.fullview-header-btn) {
+  background-color: var(--tk-card);
+  border-width: 2px;
+  border-color: var(--tk-ink);
+  color: var(--tk-t1);
+  box-shadow: 2px 3px 0 var(--tk-shadow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme-style="sakuga"] button[class*="rounded-full"][class*="border"]:not(.player-play-btn):not(.fullview-header-btn):hover {
+    background-color: var(--tk-s2);
+    color: var(--tk-ink);
+  }
+}
+
+/* the picked chip paints its state on a gradient span behind the label */
+[data-theme-style="sakuga"] button[class*="rounded-full"] > span.absolute.inset-0[class*="bg-gradient-to-r"] {
+  background: #8f8df7 !important;
+}
+
+[data-theme-style="sakuga"] button[class*="rounded-full"]:has(> span.absolute.inset-0[class*="bg-gradient-to-r"]) {
+  color: var(--tk-on-violet);
+  box-shadow: 3px 4px 0 #f0479a;
+}
+
+/* the SoundCloud genre chips use their own classes */
+[data-theme-style="sakuga"] .sc-genre-chip {
+  background: var(--tk-card) !important;
+  border: 2px solid var(--tk-ink) !important;
+  color: var(--tk-t1) !important;
+  box-shadow: 2px 3px 0 var(--tk-shadow) !important;
+}
+
+[data-theme-style="sakuga"] .sc-genre-chip--active {
+  background: #8f8df7 !important;
+  color: var(--tk-on-violet) !important;
+  box-shadow: 3px 4px 0 #f0479a !important;
 }

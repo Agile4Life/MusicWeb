@@ -33,6 +33,8 @@ describe('classifySakuga', () => {
     expect(classifySakuga(el('button', { role: 'switch', 'aria-label': 'Lưu' }))).toBe('switch')
     expect(classifySakuga(el('input', {}, { type: 'checkbox' }))).toBe('check')
     expect(classifySakuga(el('a', { text: 'Albums' }, { inside: ['nav'] }))).toBe('nav')
+    expect(classifySakuga(el('a', { text: 'Bài hát yêu thích' }, { inside: ['nav'] }))).toBe('nav')
+    expect(classifySakuga(el('button', { 'aria-label': 'Phát' }, { inside: ['nav'] }))).toBe('play')
   })
 
   it('treats unlabeled default-submit buttons outside a form as plain', () => {

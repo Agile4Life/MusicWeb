@@ -19,6 +19,7 @@ import { mobileContentPaddingClassName } from '@/components/player/mobileLayout'
 import { WelcomeAnnouncementModal } from '@/components/modals/WelcomeAnnouncementModal'
 import { LiquidAmbientCanvas } from '@/components/theme/LiquidAmbientCanvas'
 import { NavPreloader } from '@/components/navigation/NavPreloader'
+import { SakugaRouteLoader } from '@/components/theme/SakugaRouteLoader'
 import { MobilePageTransition } from '@/components/navigation/MobilePageTransition'
 import { useGamingMode } from '@/components/theme/useGamingMode'
 import { IOSInstallPrompt } from '@/components/pwa/IOSInstallPrompt'
@@ -66,6 +67,7 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
     <div className="h-[100dvh] w-screen flex flex-col bg-transparent overflow-hidden font-sans p-0 sm:p-2 lg:p-3 relative">
       {/* Automatic Background Route & Data Preloader */}
       <NavPreloader />
+      <SakugaRouteLoader />
 
       {/* Dynamic Liquid Ambient Canvas */}
       <LiquidAmbientCanvas />

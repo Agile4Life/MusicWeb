@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element -- Local brand assets render immediately at their intrinsic aspect ratios. */
 'use client'
 
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { loadSakuga } from '@/lib/sakuga/loader'
 import {
   INTRO_EXIT_DURATION_MS,
   INTRO_REDUCED_MOTION_DURATION_MS,
@@ -20,8 +21,15 @@ const introStyle = {
   '--intro-reduced-duration': `${INTRO_REDUCED_MOTION_DURATION_MS}ms`,
 } as CSSProperties
 
+interface SakugaProgressElement extends HTMLElement {
+  set: (n: number, instant?: boolean) => void
+}
+
 export function WebIntroSplash() {
   const [phase, setPhase] = useState<'entering' | 'exiting' | 'done'>('entering')
+  // Sakuga theme: the library's progress bar replaces the light sweep and the intro leaves on its ドン!
+  const [sakuga, setSakuga] = useState(false)
+  const progressRef = useRef<SakugaProgressElement>(null)
 
   useEffect(() => {
     let hasSeenOnboardingFlag = false
@@ -50,6 +58,11 @@ export function WebIntroSplash() {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const timings = getIntroSplashTimings({ reducedMotion, skipIntro: false })
+    const isSakuga = document.documentElement.getAttribute('data-theme-style') === 'sakuga' && !reducedMotion
+    let sakugaReady = false
+    let fillTimer: ReturnType<typeof setInterval> | null = null
+    let doneTimer: ReturnType<typeof setTimeout> | null = null
+    const startedAt = performance.now()
 
     let minHoldDone = false
     let authDone =
@@ -61,11 +74,56 @@ export function WebIntroSplash() {
     let exitStarted = false
     let exitTimer: ReturnType<typeof setTimeout> | null = null
 
-    const tryStartExit = () => {
-      if (exitStarted || !minHoldDone || !authDone) return
+    const startExit = () => {
+      if (exitStarted) return
       exitStarted = true
       setPhase('exiting')
       exitTimer = setTimeout(completeIntro, timings.exitDurationMs)
+    }
+
+    let finishing = false
+    const tryStartExit = () => {
+      if (exitStarted || !minHoldDone || !authDone) return
+      const el = progressRef.current
+      if (!isSakuga || !sakugaReady || !el) {
+        startExit()
+        return
+      }
+      // ride the bar to the end; leave once ドン! and the check have landed
+      if (finishing) return
+      finishing = true
+      if (fillTimer) clearInterval(fillTimer)
+      // the app is ready: jump to full (no easing lag), let ドン! land, then leave
+      el.addEventListener('sakuga:done', () => {
+        if (doneTimer) clearTimeout(doneTimer)
+        doneTimer = setTimeout(startExit, 450)
+      }, { once: true })
+      el.set(1, true)
+      // never hold the page waiting on the bar's own event
+      doneTimer = setTimeout(startExit, 900)
+    }
+
+    if (isSakuga) {
+      loadSakuga('progress')
+        .then(() => customElements.whenDefined('sakuga-progress'))
+        .then(() => {
+          // until the script is here the plain sweep shows; then swap in the bar and give React a frame to mount it
+          setSakuga(true)
+          return new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+        })
+        .then(() => {
+          sakugaReady = true
+          // no byte count for app start: fill with the hold, in surges, up to 90% until the page is ready
+          fillTimer = setInterval(() => {
+            const t = Math.min(1, (performance.now() - startedAt) / timings.holdDurationMs)
+            progressRef.current?.set(Math.min(0.9, t * 0.9 * (0.85 + Math.random() * 0.3)))
+          }, 240)
+          tryStartExit()
+        })
+        .catch(() => {
+          // the script failed: fall back to the plain intro exit
+          tryStartExit()
+        })
     }
 
     const holdTimer = setTimeout(() => {
@@ -91,6 +149,8 @@ export function WebIntroSplash() {
       clearTimeout(holdTimer)
       clearTimeout(maxWaitTimer)
       if (exitTimer) clearTimeout(exitTimer)
+      if (fillTimer) clearInterval(fillTimer)
+      if (doneTimer) clearTimeout(doneTimer)
       window.removeEventListener('musicweb:auth-ready', handleAuthReady)
     }
   }, [])
@@ -142,11 +202,17 @@ export function WebIntroSplash() {
             />
           </div>
 
-          {/* An ongoing light sweep, rather than a loading bar that stops full. */}
-          <div className="intro-progress-track">
-            <span className="intro-progress-fill" />
-            <span className="intro-progress-runner" />
-          </div>
+          {sakuga ? (
+            <div className="intro-sakuga-progress">
+              <sakuga-progress ref={progressRef} label="Đang mở MusicWeb" done-label="Sẵn sàng ✓" />
+            </div>
+          ) : (
+            /* An ongoing light sweep, rather than a loading bar that stops full. */
+            <div className="intro-progress-track">
+              <span className="intro-progress-fill" />
+              <span className="intro-progress-runner" />
+            </div>
+          )}
         </div>
 
         <div className="intro-sound-signal">

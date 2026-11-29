@@ -39,6 +39,7 @@ declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
       'sakuga-toggle': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & { label?: string }
+      'sakuga-progress': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & { label?: string; 'done-label'?: string }
     }
   }
 }
